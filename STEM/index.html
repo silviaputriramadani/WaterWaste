@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="id" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard — WaterWaste</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- ===== HEADER ===== -->
+    <header class="header">
+      <div class="container header-content">
+        <div class="header-brand">
+          <div class="brand-symbol">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+            </svg>
+          </div>
+          <div>
+            <h1 class="logo-title">WaterWaste</h1>
+            <p class="logo-subtitle">Kalkulator &amp; Analisis Penggunaan Air — Proyek STEM</p>
+          </div>
+        </div>
+
+        <nav class="header-nav">
+          <a href="index.html" class="nav-link active">Dashboard</a>
+          <a href="tambah_data.html" class="nav-link">Tambah Data</a>
+          <a href="analisis.html" class="nav-link">Analisis</a>
+        </nav>
+
+        <div class="header-actions">
+          <button id="btn-tema" class="btn-tema" aria-label="Ganti tema gelap atau terang" title="Ganti Tema">
+            <svg id="icon-tema" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ===== BANNER DOKUMENTASI & METODOLOGI ===== -->
+    <main class="container main-content">
+      <div class="page active">
+        <section class="greeting-card" id="greeting-card">
+          <canvas id="wave-canvas" aria-hidden="true"></canvas>
+          <div class="greeting-content">
+            <span class="greeting-chip">WaterWaste</span>
+            <h2 id="greeting-text">Halo!</h2>
+            <p>Pantau konsumsi air fasilitas sekolah, hitung debit, dan temukan peluang penghematan biaya dalam satu tempat.</p>
+            <a href="tambah_data.html" class="greeting-btn">+ Tambah Data Debit</a>
+          </div>
+        </section>
+
+        <!-- ===== KARTU RINGKASAN METRIK ===== -->
+        <section id="ringkasan" class="section">
+          <div class="section-heading">
+            <div>
+              <span class="section-tag">Metrik Utama</span>
+              <h3 class="section-title">Ringkasan Konsumsi Air</h3>
+            </div>
+            <div class="effective-days-tag">Basis 22 Hari Sekolah / Bulan</div>
+          </div>
+
+          <div class="card-grid">
+            <!-- Kartu 1: Total Harian -->
+            <div class="metric-card card-blue">
+              <div class="metric-header">
+                <span class="metric-label">Total Volume Harian</span>
+                <span class="metric-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" /></svg>
+                </span>
+              </div>
+              <div class="metric-value" id="total-harian">0 L</div>
+              <div class="metric-note">Liter per hari operasional</div>
+            </div>
+
+            <!-- Kartu 2: Total Bulanan -->
+            <div class="metric-card card-dark">
+              <div class="metric-header">
+                <span class="metric-label">Total Volume Bulanan</span>
+                <span class="metric-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                    <line x1="16" y1="2" x2="16" y2="6" />
+                    <line x1="8" y1="2" x2="8" y2="6" />
+                    <line x1="3" y1="10" x2="21" y2="10" />
+                  </svg>
+                </span>
+              </div>
+              <div class="metric-value" id="total-bulanan">0 m&sup3;</div>
+              <div class="metric-note">Konversi: V &times; 22 &divide; 1000</div>
+            </div>
+
+            <!-- Kartu 3: Estimasi Tagihan -->
+            <div class="metric-card card-sky">
+              <div class="metric-header">
+                <span class="metric-label">Estimasi Tagihan</span>
+                <span class="metric-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="12" y1="1" x2="12" y2="23" />
+                    <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+                  </svg>
+                </span>
+              </div>
+              <div class="metric-value" id="estimasi-tagihan">Rp 0</div>
+              <div class="metric-note" id="label-tarif-info">Tarif: Rp 7.000 / m&sup3;</div>
+            </div>
+
+            <!-- Kartu 4: Paling Boros -->
+            <div class="metric-card card-alert">
+              <div class="metric-header">
+                <span class="metric-label">Fasilitas Paling Boros</span>
+                <span class="metric-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                    <line x1="12" y1="9" x2="12" y2="13" />
+                    <line x1="12" y1="17" x2="12.01" y2="17" />
+                  </svg>
+                </span>
+              </div>
+              <div class="metric-value" id="paling-boros">-</div>
+              <div class="metric-note" id="paling-boros-detail">Deteksi otomatis loop</div>
+            </div>
+          </div>
+
+          <!-- Rekomendasi Efisiensi Dinamis -->
+          <div id="rekomendasi" class="recommendation-box" style="display: none" role="alert">
+            <div class="rec-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10" />
+                <line x1="12" y1="8" x2="12" y2="12" />
+                <line x1="12" y1="16" x2="12.01" y2="16" />
+              </svg>
+            </div>
+            <div class="rec-body" id="rekomendasi-teks"></div>
+          </div>
+        </section>
+
+        <!-- ===== DIAGRAM BATANG PERBANDINGAN ===== -->
+        <section id="grafik-section" class="section">
+          <div class="section-heading">
+            <div>
+              <span class="section-tag">Visualisasi Data</span>
+              <h3 class="section-title">Diagram Batang Konsumsi Air Harian</h3>
+            </div>
+            <span class="chart-legend-text">Warna bar mencerminkan status efisiensi &amp; porsi kontribusi</span>
+          </div>
+
+          <div id="grafik-batang" class="bar-chart-wrapper"></div>
+        </section>
+
+        <section id="tips-hemat-section" class="section">
+          <div class="section-heading">
+            <div>
+              <span class="section-tag">Edukasi &amp; Rekomendasi</span>
+              <h3 class="section-title">Tips Hemat Air Berdasarkan Kategori</h3>
+            </div>
+            <span class="chart-legend-text">Panduan praktis konservasi air untuk seluruh warga sekolah</span>
+          </div>
+
+          <div class="tips-grid-bottom">
+            <div class="tip-card-col">
+              <div class="tip-card-col-header">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" /></svg>
+                <h4>Ibadah (Keran Wudhu)</h4>
+              </div>
+              <ul class="tip-bullet-list">
+                <li>Buka keran secukupnya (maksimal sepertiga putaran alir).</li>
+                <li>Gunakan aerator pembatas debit pada ujung nozzle keran.</li>
+                <li>Tampung air sisa wudhu untuk menyiram tanaman sekolah.</li>
+              </ul>
+            </div>
+
+            <div class="tip-card-col">
+              <div class="tip-card-col-header">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                  <path d="M12 18v2" />
+                  <rect x="5" y="11" width="14" height="10" rx="2" />
+                </svg>
+                <h4>Sanitasi &amp; Toilet</h4>
+              </div>
+              <ul class="tip-bullet-list">
+                <li>Gunakan tombol flush kecil (half flush) bila memungkinkan.</li>
+                <li>Segera laporkan katup pelampung toilet yang bocor atau merembes.</li>
+                <li>Matikan keran saat sedang menyabuni tangan dengan sabun.</li>
+              </ul>
+            </div>
+
+            <div class="tip-card-col">
+              <div class="tip-card-col-header">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M18 8h1a4 4 0 0 1 0 8h-1" />
+                  <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z" />
+                  <line x1="6" y1="1" x2="6" y2="4" />
+                  <line x1="10" y1="1" x2="10" y2="4" />
+                  <line x1="14" y1="1" x2="14" y2="4" />
+                </svg>
+                <h4>Konsumsi &amp; Kantin</h4>
+              </div>
+              <ul class="tip-bullet-list">
+                <li>Cuci piring dan sendok dalam wadah rendaman, bukan keran mengucur.</li>
+                <li>Habiskan air minum di tumbler agar tidak terbuang sia-sia.</li>
+                <li>Gunakan kembali air bilasan bersih untuk mengepel lantai.</li>
+              </ul>
+            </div>
+
+            <div class="tip-card-col">
+              <div class="tip-card-col-header">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22v-9" />
+                  <path d="M9 10a4 4 0 0 1 8 0c0 3-4 6-4 6s-4-3-4-6z" />
+                  <path d="M12 13a4 4 0 0 0-4-4" />
+                </svg>
+                <h4>Taman &amp; Kebersihan</h4>
+              </div>
+              <ul class="tip-bullet-list">
+                <li>Siram tanaman hanya pada pagi atau sore hari untuk menekan penguapan.</li>
+                <li>Gunakan penyiram berlubang halus (gembor) atau sistem irigasi tetes.</li>
+                <li>Manfaatkan instalasi pemanen air hujan (rainwater harvesting).</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-left">
+          <span class="footer-logo"></span>
+          <p></p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
